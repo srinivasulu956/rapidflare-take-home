@@ -1,4 +1,3 @@
-datasheets/
 __pycache__/
 *.pyc
 .venv/
