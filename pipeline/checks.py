@@ -13,7 +13,7 @@ SUMMARY_FACT_RE = re.compile(rf"(?<![\w.])({NUMBER})(?:\s*[-–—~]\s*({NUMBER}
 KEY_SPECS = {
     "AI performance": ["ai_tops", "ai_tops_super", "fp4_tflops"],
     "memory": ["memory_gb"],
-    "power": ["power_max_w", "power_super_max_w", "max_power_consumption_w"],
+    "power draw in watts": ["power_max_w", "power_super_max_w", "max_power_consumption_w"],
     "temperature rating": ["operating_temp_max_c", "module_junction_max_c", "module_ttp_max_c"],
 }
 LOW_AMBIENT_LIMIT_C = 40

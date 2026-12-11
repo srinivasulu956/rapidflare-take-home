@@ -6,6 +6,7 @@ from .values import convert_unit, normalize_name, parse_speed_gbps, parse_value
 
 PARTNER_SYSTEM = "Partner system"
 NVIDIA = "NVIDIA"
+SEPARATORS = {"-", "–", "—", "|", ":"}
 
 
 @dataclass
@@ -60,12 +61,13 @@ def cell_value(column: Column, row: SpecRow, product: Product):
 
 def product_name(sheet: Datasheet, manufacturer: str) -> str:
     title = sheet.title or sheet.file_name
-    if not manufacturer or manufacturer == NVIDIA:
+    if not manufacturer or manufacturer == NVIDIA or title.lower().startswith(manufacturer.lower()):
         return title
-    title_words = {word.lower() for word in title.split()}
-    if any(word.lower() in title_words for word in manufacturer.split()):
-        return title
-    return f"{manufacturer} {title}"
+    manufacturer_words = {word.lower() for word in manufacturer.split()}
+    title_words = title.split()
+    while title_words and (title_words[0].lower() in manufacturer_words or title_words[0] in SEPARATORS):
+        title_words.pop(0)
+    return " ".join([manufacturer, *title_words])
 
 
 def build_product(sheet: Datasheet) -> Product:
