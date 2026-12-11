@@ -12,6 +12,11 @@
 - Our agent answers **only from that list**, and gives the **file and page** for every number.
 - It also **knows where their datasheets have mistakes or missing data**, and says so instead of guessing.
 
+**Try it live (bonus web app):** https://nvidia-marketplace-assistant.vercel.app
+- Same catalog and same rules as the agent, in a small chat app (React + a server function + Google Gemini).
+- An **access code** is needed. It is given in the submission form.
+- It runs on a **free AI plan**: an answer can take 10–60 seconds, and only a few questions per minute are allowed. If it says "busy", wait a minute and try again.
+
 ---
 
 ## 2. The catalog (product list)
